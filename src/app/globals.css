@@ -1,5 +1,5 @@
 @import "tailwindcss";
-:root { --background:#f4f5f7; --foreground:#18211c; --brand-navy:#07132f; --brand-green:#10b981; --brand-teal:#2dd4bf; }
+:root { --background:#f4f5f7; --foreground:#18211c; --brand-navy:#07132f; --brand-green:#10b981; --brand-teal:#2dd4bf; --mobile-nav-height:calc(4.5rem + env(safe-area-inset-bottom)); }
 @theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --font-sans:Arial,Helvetica,sans-serif; }
 *{box-sizing:border-box} html,body{margin:0;background:var(--background);color:var(--foreground);font-family:Arial,Helvetica,sans-serif} button,input,textarea,select{font:inherit} button,a{-webkit-tap-highlight-color:transparent} :focus-visible{outline:3px solid #10b981;outline-offset:2px}
 @layer components {

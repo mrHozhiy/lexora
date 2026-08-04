@@ -57,7 +57,7 @@ export default function OfficialDemoPage() {
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] border-t border-slate-200 bg-white p-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-[var(--mobile-nav-height)] border-t border-slate-200 bg-white p-3 lg:hidden">
         <button type="button" onClick={() => setAdded(true)} className="button-primary w-full">
           {added ? "✓ Добавлено" : "Добавить себе"}
         </button>

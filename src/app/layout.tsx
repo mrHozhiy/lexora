@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   },
   description:
     "Удобное приложение для изучения иностранных слов и регулярного повторения.",
+  other: {
+    google: "notranslate",
+  },
 };
 
 export default function RootLayout({
@@ -18,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang="ru" translate="no" suppressHydrationWarning>
       <body>
         <LanguageProvider><AppShell>{children}</AppShell></LanguageProvider>
       </body>
