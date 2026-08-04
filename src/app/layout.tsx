@@ -5,11 +5,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Lexora — изучение иностранных слов",
+    default: "Lexora — учите слова и говорите увереннее",
     template: "%s | Lexora",
   },
   description:
-    "Создавайте личные наборы английских и испанских слов и учите их в удобном темпе.",
+    "Удобное приложение для изучения иностранных слов и регулярного повторения.",
 };
 
 export default function RootLayout({
