@@ -20,20 +20,20 @@ export const userSetsByLanguage: Record<LanguageCode, StudySet[]> = {
 
 export const wordsByLanguage: Record<LanguageCode, Word[]> = {
   es: [
-    { source: "напротив", translation: "enfrente de", emoji: "↔️", partOfSpeech: "наречие", example: "El banco está enfrente del parque.", exampleTranslation: "Банк находится напротив парка.", status: "Изучено" },
-    { source: "рядом", translation: "al lado de", emoji: "📍", partOfSpeech: "наречие", example: "La farmacia está al lado del café.", exampleTranslation: "Аптека находится рядом с кафе.", status: "Изучается" },
-    { source: "повернуть", translation: "girar", emoji: "↪️", partOfSpeech: "глагол", example: "Gira a la derecha.", exampleTranslation: "Поверни направо.", status: "Изучается" },
-    { source: "улица", translation: "calle", emoji: "🛣️", partOfSpeech: "существительное", article: "la", example: "Esta calle es tranquila.", exampleTranslation: "Эта улица тихая.", status: "Новое" },
-    { source: "перекрёсток", translation: "cruce", emoji: "🚦", partOfSpeech: "существительное", article: "el", example: "Espera en el cruce.", exampleTranslation: "Подожди на перекрёстке.", status: "Новое" },
-    { source: "прямо", translation: "todo recto", emoji: "⬆️", partOfSpeech: "наречие", example: "Sigue todo recto.", exampleTranslation: "Иди всё время прямо.", status: "Новое" },
+    { source: "напротив", translation: "enfrente de", emoji: "↔️", partOfSpeech: "наречие", example: "El banco está enfrente del parque.", exampleTranslation: "Банк находится напротив парка.", status: "Изучено", level: null },
+    { source: "рядом", translation: "al lado de", emoji: "📍", partOfSpeech: "наречие", example: "La farmacia está al lado del café.", exampleTranslation: "Аптека находится рядом с кафе.", status: "Изучается", level: null },
+    { source: "повернуть", translation: "girar", emoji: "↪️", partOfSpeech: "глагол", example: "Gira a la derecha.", exampleTranslation: "Поверни направо.", status: "Изучается", level: null },
+    { source: "улица", translation: "calle", emoji: "🛣️", partOfSpeech: "существительное", article: "la", example: "Esta calle es tranquila.", exampleTranslation: "Эта улица тихая.", status: "Новое", level: null },
+    { source: "перекрёсток", translation: "cruce", emoji: "🚦", partOfSpeech: "существительное", article: "el", example: "Espera en el cruce.", exampleTranslation: "Подожди на перекрёстке.", status: "Новое", level: null },
+    { source: "прямо", translation: "todo recto", emoji: "⬆️", partOfSpeech: "наречие", example: "Sigue todo recto.", exampleTranslation: "Иди всё время прямо.", status: "Новое", level: null },
   ],
   en: [
-    { source: "посадочный талон", translation: "boarding pass", emoji: "🎫", partOfSpeech: "существительное", example: "May I see your boarding pass?", exampleTranslation: "Можно ваш посадочный талон?", status: "Изучено" },
-    { source: "багаж", translation: "luggage", emoji: "🧳", partOfSpeech: "существительное", example: "Where can I leave my luggage?", exampleTranslation: "Где я могу оставить багаж?", status: "Изучается" },
-    { source: "забронировать", translation: "to book", emoji: "📅", partOfSpeech: "глагол", example: "I would like to book a room.", exampleTranslation: "Я хотел бы забронировать номер.", status: "Изучается" },
-    { source: "стойка регистрации", translation: "check-in desk", emoji: "🛎️", partOfSpeech: "существительное", example: "The check-in desk is open.", exampleTranslation: "Стойка регистрации открыта.", status: "Новое" },
-    { source: "рейс", translation: "flight", emoji: "🛫", partOfSpeech: "существительное", example: "My flight is delayed.", exampleTranslation: "Мой рейс задержан.", status: "Новое" },
-    { source: "место у окна", translation: "window seat", emoji: "🪟", partOfSpeech: "существительное", example: "Can I have a window seat?", exampleTranslation: "Можно мне место у окна?", status: "Новое" },
+    { source: "посадочный талон", translation: "boarding pass", emoji: "🎫", partOfSpeech: "существительное", example: "May I see your boarding pass?", exampleTranslation: "Можно ваш посадочный талон?", status: "Изучено", level: null },
+    { source: "багаж", translation: "luggage", emoji: "🧳", partOfSpeech: "существительное", example: "Where can I leave my luggage?", exampleTranslation: "Где я могу оставить багаж?", status: "Изучается", level: null },
+    { source: "забронировать", translation: "to book", emoji: "📅", partOfSpeech: "глагол", example: "I would like to book a room.", exampleTranslation: "Я хотел бы забронировать номер.", status: "Изучается", level: null },
+    { source: "стойка регистрации", translation: "check-in desk", emoji: "🛎️", partOfSpeech: "существительное", example: "The check-in desk is open.", exampleTranslation: "Стойка регистрации открыта.", status: "Новое", level: null },
+    { source: "рейс", translation: "flight", emoji: "🛫", partOfSpeech: "существительное", example: "My flight is delayed.", exampleTranslation: "Мой рейс задержан.", status: "Новое", level: null },
+    { source: "место у окна", translation: "window seat", emoji: "🪟", partOfSpeech: "существительное", example: "Can I have a window seat?", exampleTranslation: "Можно мне место у окна?", status: "Новое", level: null },
   ],
 };
 

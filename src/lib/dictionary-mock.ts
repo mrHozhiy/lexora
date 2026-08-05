@@ -1,6 +1,6 @@
 import type { DictionaryCard, LanguageCode, LanguageDetection, ResolvedInputLanguage } from "@/types";
 
-type Scenario = Omit<DictionaryCard, "inputText" | "inputLanguage" | "learningLanguage">;
+type Scenario = Omit<DictionaryCard, "inputText" | "inputLanguage" | "learningLanguage" | "level">;
 
 const spanish: Record<string, Scenario> = {
   "árbol": { term: "árbol", normalizedTerm: "árbol", translation: "дерево", normalizedTranslation: "дерево", alternatives: ["древо"], article: "el", gender: "мужской", plural: "árboles", partOfSpeech: "существительное", example: "Hay un árbol grande cerca de la casa.", exampleTranslation: "Возле дома есть большое дерево.", emoji: "🌳" },
@@ -33,7 +33,7 @@ export function getMockCard(text: string, learningLanguage: LanguageCode, inputL
   const key = normalized === "banco" ? `banco:${meaningKey ?? "bank"}` : normalized;
   const source = learningLanguage === "es" ? spanish : english;
   const fallback = learningLanguage === "es" ? spanish["árbol"] : english["tree"];
-  return { ...(source[key] ?? fallback), inputText: text.trim(), inputLanguage, learningLanguage };
+  return { ...(source[key] ?? fallback), inputText: text.trim(), inputLanguage, learningLanguage, level: null };
 }
 
 export const listExamples: Record<LanguageCode, { learning: string; russian: string }> = {

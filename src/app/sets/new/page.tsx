@@ -68,16 +68,6 @@ export default function NewSetPage() {
               placeholder="Короткое описание набора"
             />
           </label>
-          <label className="sm:col-span-2">
-            <span className="field-label">Уровень</span>
-            <select name="level" className="field">
-              <option>Не указан</option>
-              <option>A1</option>
-              <option>A2</option>
-              <option>B1</option>
-              <option>B2</option>
-            </select>
-          </label>
           <fieldset className="sm:col-span-2">
             <legend className="field-label">Видимость</legend>
             <div className="grid gap-2 sm:grid-cols-2">
