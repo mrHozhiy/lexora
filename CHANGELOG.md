@@ -1,5 +1,11 @@
 # История изменений
 
+## 2026-08-05 — standalone-режим на iPhone
+
+- Добавлен Web App Manifest со standalone display mode, фирменными цветами и существующими иконками Lexora.
+- Добавлены Apple Web App metadata, theme color и viewport-fit cover через Metadata API Next.js.
+- Единственный оставшийся `100vh` заменён на `100dvh`; ручные viewport-хаки и service worker не добавлялись.
+
 ## 2026-08-05 — автоматический уровень личного набора
 
 - Из формы создания личного набора удалён ручной выбор CEFR-уровня.

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/app-shell";
 import { LanguageProvider } from "@/components/language-provider";
 import "./globals.css";
@@ -10,9 +10,22 @@ export const metadata: Metadata = {
   },
   description:
     "Удобное приложение для изучения иностранных слов и регулярного повторения.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Lexora",
+    statusBarStyle: "black",
+  },
   other: {
     google: "notranslate",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#07132f",
 };
 
 export default function RootLayout({
