@@ -1,5 +1,27 @@
 # История изменений
 
+## 2026-08-21 — проверка Supabase development connection
+
+- Подтверждены доступность Supabase Auth API и принятие development publishable key без создания пользователя или изменения данных.
+- Подтверждено нормальное anonymous/no-session состояние и корректная работа SSR Proxy на demo-маршрутах с реальным `.env.local`.
+- `.env.local` остаётся вне Git; schema, migrations, Auth UI и временный debug-код не добавлялись.
+
+## 2026-08-11 — Stage 2.1 Supabase foundation
+
+- Установлены официальные `@supabase/supabase-js` и `@supabase/ssr`; deprecated auth helpers и сторонние wrappers не добавлялись.
+- Добавлены browser/server Supabase clients с актуальным SSR cookie API и Next.js 16 Proxy для refresh через `getClaims()`.
+- Добавлен fail-safe без environment variables: пока Supabase не вызывается интерфейсом, demo-разработка и сборка продолжают работать без fake credentials.
+- `.env.example` переведён на Project URL, publishable key и Site URL; service-role placeholder удалён.
+- Auth UI, mock flows, database schema, RLS, RPC и generated database types не создавались и не изменялись.
+
+## 2026-08-11 — утверждение архитектуры Stage 2
+
+- Зафиксирована мультиязычная модель с независимыми interface, base и learning languages и расширяемым каталогом BCP47-compatible `language_code`.
+- Утверждён invariant личного набора: один learning language, один base language; изменение языка профиля не меняет существующие translation snapshots.
+- Упрощена будущая схема `set_cards`: язык перевода определяется родительским набором и не дублируется в карточке.
+- Зафиксированы private-only наборы Stage 2, transactional RPC для active learning language и отсутствие public read RLS до настоящего sharing UX.
+- Stage 2 разбит на последовательные шаги Supabase foundation, Auth, profiles, language settings, personal sets/cards, RLS и защиты admin; функции следующих этапов явно исключены.
+
 ## 2026-08-05 — standalone-режим на iPhone
 
 - Добавлен Web App Manifest со standalone display mode, фирменными цветами и существующими иконками Lexora.
