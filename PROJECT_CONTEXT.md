@@ -5,7 +5,7 @@ Lexora — мультиязычное веб-приложение для изу�
 ## Архитектурный статус
 
 - Этапы 0–1.2 завершены как локальный интерактивный прототип без серверного слоя.
-- Архитектура Stage 2 утверждена; Stage 2.1 подготовил Supabase SSR foundation, но Auth и реальная модель данных ещё не подключены к интерфейсу.
+- Архитектура Stage 2 утверждена; Stage 2.1 подготовил Supabase SSR foundation, Stage 2.2 добавил первый реальный каталог `languages`, но Auth и пользовательские данные ещё не подключены к интерфейсу.
 - Stage 2 включает Supabase foundation, Auth, profiles, языковые настройки, личные наборы и карточки, RLS и защиту admin.
 - AI, shared dictionary, SRS, реальный progress, payments, public sharing, marketplace и модерация словаря не входят в Stage 2.
 
@@ -15,7 +15,7 @@ Lexora — мультиязычное веб-приложение для изу�
 - Browser и server clients находятся в `src/lib/supabase`; server client использует async `cookies()` и актуальные cookie handlers `getAll`/`setAll`.
 - `src/proxy.ts` обновляет SSR Auth cookies через `getClaims()`, но не реализует route authorization.
 - Без Supabase environment variables Proxy работает как no-op, поэтому текущий demo UI, локальная разработка и сборка не требуют настроенного проекта.
-- Generated `database.types.ts` появится после первой migration; вручную придуманная схема не используется.
+- `src/lib/supabase/database.types.ts` генерируется Supabase CLI из linked development schema и подключён к browser/server clients; вручную придуманная схема не используется.
 
 Для локальной разработки нужно создать игнорируемый Git файл `.env.local`:
 
@@ -61,6 +61,13 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 Каждый личный набор имеет ровно один `learning_language_code` и ровно один `base_language_code`. Смешанные base languages внутри набора запрещены. Изменение base language профиля влияет только на новые наборы и не меняет существующие наборы или переводы карточек.
 
 Будущий общий словарь является language-neutral и строится как `dictionary_entries → dictionary_senses → dictionary_translations`. Эти таблицы не создаются в Stage 2.
+
+### Каталог языков Stage 2.2
+
+- Первая migration создаёт только `public.languages` и шесть записей `ru`, `uk`, `es`, `en`, `de`, `pl`.
+- `ru` и `uk` включены как interface/base languages; `es` и `en` — как learning languages; `de` и `pl` остаются выключенными future entries.
+- RLS включён. Роли `anon` и `authenticated` имеют только `SELECT`; catalog mutations выполняются migrations/admin SQL.
+- UI продолжает использовать текущий `LanguageProvider` и mock-данные до этапа profiles/user languages.
 
 ## Текущая структура интерфейса
 

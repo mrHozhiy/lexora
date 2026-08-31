@@ -11,8 +11,8 @@
 
 1. **Stage 2 architecture — завершено:** зафиксировать SQL design, RLS matrix и границы Stage 2.
 2. **Stage 2.1 Supabase foundation — завершено локально:** установить официальные clients, определить env contract, добавить browser/server helpers, SSR cookies и Next.js 16 `proxy.ts` с fail-safe без credentials.
-3. **Подготовка окружений — требуется:** создать Supabase development/production environments, заполнить локальные/Vercel variables и настроить разрешённые Auth redirect URLs.
-4. Создать каталог `languages` с BCP47-compatible codes и начальными возможностями `ru`, `uk`, `es`, `en`.
+3. **Development environment — завершено:** development project создан, linked через project-local CLI и проверен с реальными локальными variables. Production/Vercel Auth redirects настраиваются перед соответствующим deployment.
+4. **Stage 2.2 languages — завершено:** создан каталог `languages` с BCP47-compatible codes, шестью seed records, read-only RLS и generated Database types.
 5. Создать `profiles`, безопасный profile trigger, поля interface/base language и RLS.
 6. Реализовать email/password registration, email confirmation, login, logout, forgot/reset password.
 7. Добавить DAL-проверки пользователя и роли; защитить admin одновременно на сервере и через RLS.

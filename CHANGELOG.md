@@ -1,5 +1,13 @@
 # История изменений
 
+## 2026-08-31 — Stage 2.2 languages migration
+
+- Добавлен project-local Supabase CLI и официальный migration workflow для linked development project.
+- Первая migration создаёт только `public.languages`, seed `ru/uk/es/en/de/pl` и простой lowercase BCP47-compatible check.
+- Для `anon` и `authenticated` включены RLS и только `SELECT`; anonymous write-запросы подтверждённо отклоняются без изменения каталога.
+- Generated `database.types.ts` получен из remote development schema и подключён к Supabase clients.
+- UI, mock flows, profiles, user languages, sets, cards и shared dictionary не изменялись.
+
 ## 2026-08-21 — проверка Supabase development connection
 
 - Подтверждены доступность Supabase Auth API и принятие development publishable key без создания пользователя или изменения данных.
