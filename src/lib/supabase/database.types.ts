@@ -50,6 +50,51 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          base_language_code: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          interface_language_code: string | null
+          role: string
+          updated_at: string
+        }
+        Insert: {
+          base_language_code?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          interface_language_code?: string | null
+          role?: string
+          updated_at?: string
+        }
+        Update: {
+          base_language_code?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          interface_language_code?: string | null
+          role?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_base_language_code_fkey"
+            columns: ["base_language_code"]
+            isOneToOne: false
+            referencedRelation: "languages"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "profiles_interface_language_code_fkey"
+            columns: ["interface_language_code"]
+            isOneToOne: false
+            referencedRelation: "languages"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

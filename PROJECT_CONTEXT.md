@@ -5,7 +5,7 @@ Lexora — мультиязычное веб-приложение для изу�
 ## Архитектурный статус
 
 - Этапы 0–1.2 завершены как локальный интерактивный прототип без серверного слоя.
-- Архитектура Stage 2 утверждена; Stage 2.1 подготовил Supabase SSR foundation, Stage 2.2 добавил первый реальный каталог `languages`, но Auth и пользовательские данные ещё не подключены к интерфейсу.
+- Архитектура Stage 2 утверждена; Stage 2.1 подготовил Supabase SSR foundation, Stage 2.2 добавил каталог `languages`, а Stage 2.3 — защищённую основу `profiles`. Auth и пользовательские данные ещё не подключены к интерфейсу.
 - Stage 2 включает Supabase foundation, Auth, profiles, языковые настройки, личные наборы и карточки, RLS и защиту admin.
 - AI, shared dictionary, SRS, реальный progress, payments, public sharing, marketplace и модерация словаря не входят в Stage 2.
 
@@ -68,6 +68,16 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 - `ru` и `uk` включены как interface/base languages; `es` и `en` — как learning languages; `de` и `pl` остаются выключенными future entries.
 - RLS включён. Роли `anon` и `authenticated` имеют только `SELECT`; catalog mutations выполняются migrations/admin SQL.
 - UI продолжает использовать текущий `LanguageProvider` и mock-данные до этапа profiles/user languages.
+
+### Profiles foundation Stage 2.3
+
+- `public.profiles` использует `auth.users.id` как primary key с cascade delete и хранит nullable `display_name`, роль `user/admin`, nullable interface/base language и timestamps.
+- До onboarding оба language code остаются `null`; defaults `ru`/`uk` не назначаются. `display_name`, если задан, должен быть уже обрезан и иметь длину 1–80 символов.
+- `AFTER INSERT` trigger на `auth.users` вызывает `security definer`-функцию с пустым `search_path`, создаёт профиль с ролью только `user` и не читает role/display name из metadata. `ON CONFLICT (id) DO NOTHING` делает повторный вызов безопасным, не перезаписывая существующий профиль.
+- RLS разрешает authenticated-пользователю читать только собственный профиль. Изменять напрямую можно только колонку `display_name`; INSERT, DELETE, изменение `role` и language columns отозваны на уровне grants.
+- Изменение `updated_at` выполняет отдельный компактный trigger. Языковые настройки будут изменяться контролируемым flow следующего этапа.
+- Схема и RLS проверены на linked development project транзакционным тестом; тестовые `auth.users` откатились и не остались в проекте.
+- Profiles по-прежнему не подключены к UI; текущие demo и mock flows не менялись.
 
 ## Текущая структура интерфейса
 

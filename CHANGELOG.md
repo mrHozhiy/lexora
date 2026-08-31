@@ -1,5 +1,13 @@
 # История изменений
 
+## 2026-08-31 — Stage 2.3 profiles foundation
+
+- Добавлена migration `public.profiles` с nullable interface/base language, ролью `user/admin`, ограничением display name и автоматическим `updated_at`.
+- `AFTER INSERT` trigger на `auth.users` безопасно создаёт один профиль с ролью `user`, не доверяя role/display name из user metadata.
+- RLS и grants разрешают владельцу только чтение своего профиля и изменение `display_name`; ручные INSERT/DELETE, чужие изменения, role escalation и прямое изменение языков запрещены.
+- Remote development schema проверена 14 транзакционными assertions; временные test users полностью откатились.
+- Generated Supabase types обновлены; UI, Auth screens, mock flows и сущности будущих этапов не менялись.
+
 ## 2026-08-31 — Stage 2.2 languages migration
 
 - Добавлен project-local Supabase CLI и официальный migration workflow для linked development project.
