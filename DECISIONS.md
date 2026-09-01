@@ -25,6 +25,7 @@
 - На Stage 2 перевод карточки является snapshot, но его язык определяется через родительский набор. `set_cards` не дублирует `base_language_code`.
 - Будущие nullable `dictionary_entry_id` и `dictionary_translation_id` смогут связывать карточку с canonical dictionary data.
 - Для learning languages действует partial unique index: не более одной строки с `is_active=true` на пользователя. Обычное переключение выполняет транзакционная RPC `set_active_learning_language()`.
+- Learning language mutations выполняются только через RPC с row lock на профиль. При удалении active language replacement выбирается по `user_languages.created_at ASC`, затем `languages.sort_order ASC`, затем `language_code ASC`; удаление последнего языка оставляет 0 active rows.
 - Deferred constraint trigger для требования «минимум один active» не входит в первую реализацию; при необходимости он добавляется отдельной migration.
 - Все личные наборы Stage 2 фактически private. `visibility` хранится с default `private`, public read RLS и public sharing не реализуются, а переключатель видимости не показывается в `/sets/new`.
 - Будущий общий словарь имеет language-neutral структуру `dictionary_entries → dictionary_senses → dictionary_translations`, но эти таблицы не создаются в Stage 2.

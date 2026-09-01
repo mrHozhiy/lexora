@@ -5,7 +5,7 @@ Lexora — мультиязычное веб-приложение для изу�
 ## Архитектурный статус
 
 - Этапы 0–1.2 завершены как локальный интерактивный прототип без серверного слоя.
-- Архитектура Stage 2 утверждена; Stage 2.1 подготовил Supabase SSR foundation, Stage 2.2 добавил каталог `languages`, а Stage 2.3 — защищённую основу `profiles`. Auth и пользовательские данные ещё не подключены к интерфейсу.
+- Архитектура Stage 2 утверждена; Stage 2.1 подготовил Supabase SSR foundation, Stage 2.2 добавил каталог `languages`, Stage 2.3 — защищённую основу `profiles`, а Stage 2.4 — подключённые learning languages. Auth и пользовательские данные ещё не подключены к интерфейсу.
 - Stage 2 включает Supabase foundation, Auth, profiles, языковые настройки, личные наборы и карточки, RLS и защиту admin.
 - AI, shared dictionary, SRS, реальный progress, payments, public sharing, marketplace и модерация словаря не входят в Stage 2.
 
@@ -78,6 +78,17 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 - Изменение `updated_at` выполняет отдельный компактный trigger. Языковые настройки будут изменяться контролируемым flow следующего этапа.
 - Схема и RLS проверены на linked development project транзакционным тестом; тестовые `auth.users` откатились и не остались в проекте.
 - Profiles по-прежнему не подключены к UI; текущие demo и mock flows не менялись.
+
+### User languages foundation Stage 2.4
+
+- `public.user_languages` связывает профиль с learning language, хранит `is_active` и timestamps; primary key — `(user_id, language_code)`.
+- Partial unique index по `user_id WHERE is_active = true` гарантирует максимум один active language. Требование «минимум один active» намеренно не добавлено: при отсутствии подключённых языков active rows может быть 0.
+- Пользовательские INSERT/UPDATE/DELETE отозваны. Все изменения выполняются через `enable_learning_language(language_code)`, `set_active_learning_language(language_code)` и `disable_learning_language(language_code)`.
+- RPC проверяют `auth.uid()`, работают только с данными текущего пользователя, валидируют `languages.learning_enabled` при подключении и берут row lock на профиль для сериализации конкурентных mutations.
+- Первый подключённый язык становится active; следующий добавляется inactive. При удалении active replacement выбирается детерминированно: минимальный `user_languages.created_at`, затем `languages.sort_order`, затем `language_code`.
+- Если удаляется последний язык, 0 строк и 0 active допустимы. Deferred trigger для обязательного active language не используется.
+- RLS разрешает authenticated-пользователю читать только собственные language rows; anon не имеет доступа.
+- UI, `LanguageProvider`, Auth/onboarding и demo ES/EN flows остаются локальными и не используют новую таблицу до следующего этапа.
 
 ## Текущая структура интерфейса
 

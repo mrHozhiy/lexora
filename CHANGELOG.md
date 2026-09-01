@@ -1,5 +1,14 @@
 # История изменений
 
+## 2026-08-31 — Stage 2.4 user languages foundation
+
+- Добавлена `public.user_languages` с composite primary key, timestamps и partial unique index максимум одного active language на пользователя.
+- Добавлены transactional RPC для подключения, переключения и отключения learning languages; mutations сериализуются row lock на профиль и принимают только `learning_enabled` catalog entries.
+- При удалении active language replacement детерминированно выбирается по времени подключения, catalog sort order и коду; удаление последнего языка оставляет 0 active rows.
+- Direct INSERT/UPDATE/DELETE отозваны, owner-only SELECT защищён RLS, anon не имеет доступа.
+- Remote development schema прошла 30 транзакционных pgTAP assertions; временные test users откатились, generated Supabase types обновлены.
+- UI, LanguageProvider, Auth/onboarding screens, mock flows и сущности следующих этапов не менялись.
+
 ## 2026-08-31 — Stage 2.3 profiles foundation
 
 - Добавлена migration `public.profiles` с nullable interface/base language, ролью `user/admin`, ограничением display name и автоматическим `updated_at`.

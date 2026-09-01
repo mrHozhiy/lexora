@@ -14,10 +14,10 @@
 3. **Development environment — завершено:** development project создан, linked через project-local CLI и проверен с реальными локальными variables. Production/Vercel Auth redirects настраиваются перед соответствующим deployment.
 4. **Stage 2.2 languages — завершено:** создан каталог `languages` с BCP47-compatible codes, шестью seed records, read-only RLS и generated Database types.
 5. **Stage 2.3 profiles foundation — завершено:** создан `profiles`, безопасный profile trigger, nullable interface/base language, ограниченный update `display_name`, RLS и generated types.
-6. **Stage 2.4 user languages:** создать `user_languages`, partial unique index одного active language и RPC `set_active_learning_language()`.
-7. Реализовать email/password registration, email confirmation, login, logout, forgot/reset password.
+6. **Stage 2.4 user languages — завершено:** создан `user_languages`, partial unique index одного active language, transactional enable/switch/disable RPC, RLS и generated types.
+7. **Stage 2.5 Auth flows/onboarding foundation:** реализовать email/password registration, email confirmation, login, logout, forgot/reset password и подготовить onboarding на реальных profile/language данных.
 8. Добавить DAL-проверки пользователя и роли; защитить admin одновременно на сервере и через RLS.
-9. Подключить onboarding и языковые настройки профиля к реальным данным.
+9. Подключить языковые настройки профиля к реальным данным и завершить переход с локального language state.
 10. Создать private-only `sets` с одним learning language, одним snapshot base language и derived CEFR status.
 11. Убрать неработающий переключатель видимости из `/sets/new` и перевести создание/список личных наборов с mock-данных на Supabase.
 12. Создать snapshot-модель `set_cards` без дублирования `base_language_code` и подключить добавление/просмотр карточек.

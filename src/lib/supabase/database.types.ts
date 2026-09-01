@@ -95,12 +95,62 @@ export type Database = {
           },
         ]
       }
+      user_languages: {
+        Row: {
+          created_at: string
+          is_active: boolean
+          language_code: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          is_active?: boolean
+          language_code: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          is_active?: boolean
+          language_code?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_languages_language_code_fkey"
+            columns: ["language_code"]
+            isOneToOne: false
+            referencedRelation: "languages"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "user_languages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      disable_learning_language: {
+        Args: { language_code: string }
+        Returns: undefined
+      }
+      enable_learning_language: {
+        Args: { language_code: string }
+        Returns: undefined
+      }
+      set_active_learning_language: {
+        Args: { language_code: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
